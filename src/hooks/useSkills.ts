@@ -50,7 +50,8 @@ export const useSkills = () => {
         setSkills(prev => [...prev, result.data]);
         return result.data;
       } else {
-        throw new Error(result.error);
+        const errorMessage = typeof result.error === 'string' ? result.error : 'Failed to add skill';
+        throw new Error(errorMessage);
       }
     } catch (err) {
       setError('Failed to add skill');

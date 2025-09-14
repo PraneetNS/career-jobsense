@@ -64,7 +64,9 @@ export async function POST(request: NextRequest) {
     });
   } catch (error) {
     console.error('Error adding skill:', error);
-    return NextResponse.json({ error: 'Failed to add skill' }, { status: 500 });
+    // Return the actual error message if available for better debugging
+    const errorMessage = error instanceof Error ? error.message : 'Failed to add skill';
+    return NextResponse.json({ error: errorMessage }, { status: 500 });
   }
 }
 

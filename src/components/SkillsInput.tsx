@@ -27,9 +27,13 @@ const skillCategories = [
 const skillLevels = ['Beginner', 'Intermediate', 'Advanced', 'Expert'] as const;
 
 export default function SkillsInput({ onAddSkill, onRemoveSkill, skills, loading }: SkillsInputProps) {
-  const [newSkill, setNewSkill] = useState({
+  const [newSkill, setNewSkill] = useState<{
+    name: string;
+    level: typeof skillLevels[number];
+    category: string;
+  }>({
     name: '',
-    level: 'Beginner' as const,
+    level: 'Beginner',
     category: 'Programming',
   });
   const [isAdding, setIsAdding] = useState(false);
@@ -44,11 +48,12 @@ export default function SkillsInput({ onAddSkill, onRemoveSkill, skills, loading
       await onAddSkill(newSkill);
       setNewSkill({
         name: '',
-        level: 'Beginner',
+        level: 'Beginner' as const,
         category: 'Programming',
       });
     } catch (error) {
       console.error('Error adding skill:', error);
+      alert(error instanceof Error ? error.message : 'Failed to add skill');
     } finally {
       setIsAdding(false);
     }

@@ -23,7 +23,7 @@ export async function GET(request: NextRequest) {
       savedRecommendations.push({
         ...data,
         id: doc.id,
-        generatedAt: data.generatedAt?.toDate() || data.generatedAt,
+        generatedAt: typeof data.generatedAt?.toDate === 'function' ? data.generatedAt.toDate() : data.generatedAt,
       } as CareerRecommendation);
     });
 
