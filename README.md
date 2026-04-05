@@ -194,8 +194,4 @@ src/
 
 3. **Build Errors**
    - Run `npm run build` locally to check for TypeScript errors
-   - Verify all environment variables are set correctly
-
-## License
-
-This project is licensed under the MIT License.
+   - Verify all environment variables are set correctly.
