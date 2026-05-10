@@ -180,18 +180,4 @@ src/
 - `GET /api/learning-resources` - Fetch learning resources
 - `GET/POST/DELETE /api/recommendations` - Manage saved recommendations
 
-## Troubleshooting
 
-### Common Issues
-
-1. **Firebase Connection Issues**
-   - Verify your Firebase configuration in `.env.local`
-   - Check if your domain is authorized in Firebase Console
-
-2. **API Key Issues**
-   - Ensure all API keys are valid and have proper permissions
-   - Check API quotas and usage limits
-
-3. **Build Errors**
-   - Run `npm run build` locally to check for TypeScript errors
-   - Verify all environment variables are set correctly.
